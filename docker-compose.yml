@@ -1,0 +1,44 @@
+version: '2'
+services:
+  ruoyi-redis:
+    image: registry.cn-hangzhou.aliyuncs.com/jeecgdocker/redis:5.0
+    restart: always
+    hostname: ruoyi-redis
+    container_name: ruoyi-redis
+    networks:
+      - ruoyi
+
+  ruoyi-admin:
+    image: ${ACR_REGISTRY:?请设置 ACR_REGISTRY}/${ACR_NAMESPACE:?请设置 ACR_NAMESPACE}/ruoyi-admin:${IMAGE_TAG:-latest}
+    restart: on-failure
+    depends_on:
+      - ruoyi-redis
+    container_name: ruoyi-admin
+    hostname: ruoyi-admin
+    ports:
+      - 8080:8080
+    environment:
+      MYSQL_HOST: ${MYSQL_HOST:?请设置 MYSQL_HOST}
+      MYSQL_PORT: ${MYSQL_PORT:-3306}
+      MYSQL_DB: ${MYSQL_DB:?请设置 MYSQL_DB}
+      MYSQL_USER: ${MYSQL_USER:?请设置 MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?请设置 MYSQL_PASSWORD}
+      REDIS_HOST: ${REDIS_HOST:-ruoyi-redis}
+      REDIS_PORT: ${REDIS_PORT:-6379}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    networks:
+      - ruoyi
+
+  ruoyi-ui:
+    image: ${ACR_REGISTRY:?请设置 ACR_REGISTRY}/${ACR_NAMESPACE:?请设置 ACR_NAMESPACE}/ruoyi-ui:${IMAGE_TAG:-latest}
+    container_name: ruoyi-ui
+    depends_on:
+      - ruoyi-admin
+    networks:
+      - ruoyi
+    ports:
+      - 80:80
+
+networks:
+  ruoyi:
+    name: ruoyi

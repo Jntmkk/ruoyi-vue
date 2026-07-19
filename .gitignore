@@ -1,5 +1,8 @@
 ######################################################################
-# Build Tools
+# Env
+.env
+.env.local
+.env.*.local
 
 .gradle
 /build/
