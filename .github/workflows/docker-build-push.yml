@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
 
 env:
-  IMAGE_BACKEND: registry.cn-hangzhou.aliyuncs.com/your-namespace/ruoyi-admin
-  IMAGE_FRONTEND: registry.cn-hangzhou.aliyuncs.com/your-namespace/ruoyi-ui
+  IMAGE_BACKEND: registry.cn-hangzhou.aliyuncs.com/u-rep/ruoyi-admin
+  IMAGE_FRONTEND: registry.cn-hangzhou.aliyuncs.com/u-rep/ruoyi-ui
 
 jobs:
   build-backend:
